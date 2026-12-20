@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C Programming • Learning portal</title>
+<style>:root{--ink:#142743;--muted:#586b83;--blue:#205d9f;--sidebar:272px;--line:#dce4ee;}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#24334b;background:#f4f7fb}.portal-sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);display:flex;flex-direction:column;background:#142743;color:#eaf1fa;z-index:10;padding:24px 15px 16px;overflow-y:auto}.portal-sidebar a{color:inherit;text-decoration:none}.brand{display:flex;align-items:center;gap:12px;font-weight:700;line-height:1.35;padding:0 5px 25px}.brand-mark{background:#407dba;color:white;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;flex:none;font-weight:800}.brand small,.session small{display:block;font-size:13px;font-weight:400;color:#aec3db}.portal-nav{display:block!important}.portal-nav ol{list-style:none;padding:0;margin:0}.portal-nav li{margin:3px 0}.home-link{display:block;padding:11px 12px;border-radius:8px;font-weight:600}.nav-label{font-size:12px;font-weight:700;letter-spacing:.11em;color:#a6b9d0;margin:24px 12px 8px}.session{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;line-height:1.35;min-height:51px;font-size:15px}
+summary{cursor:pointer;font-weight:650;padding:12px}details{margin-bottom:10px}
+.session{margin-left:15px;padding-left:22px;color:#c6d8ed!important;min-height:43px}
+.session:hover,.selected{background:#285589;color:white!important}
+main{margin-left:272px;padding:5vw;max-width:1240px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+label,.tag{color:#205d9f;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+h1,h2,h3{line-height:1.25;color:#142743;margin:10px 0}
+h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.04em}
+article{background:white;border:1px solid #dce4ee;border-radius:16px;padding:clamp(18px,3vw,34px);margin-top:20px}
+p{margin:9px 0;color:#485e76}button,.btn{font:600 14px system-ui;border:0;cursor:pointer;color:white;background:#205d9f;padding:12px 16px;border-radius:8px;text-decoration:none;display:inline-block}
+button{background:white;color:#205d9f;border:1px solid #cedbea}
+.row{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid #e6edf4}
+.row:last-child{border:0;padding-bottom:0}
+time{background:#eaf3ff;color:#205d9f;border-radius:10px;text-align:center;line-height:1.25;padding:10px;align-self:flex-start;font-size:13px;min-width:58px}
+time b{display:block;font-size:22px}h3{margin:0}
+aside footer{margin-top:auto;padding:20px 10px;color:#aec3db;font-size:14px}
+.note{background:#e5f4f1;border-color:#c9e6df}.note .tag{color:#17685d}
+.btn{margin-top:18px}
+@media(max-width:760px){.portal-sidebar{position:static;width:100%;padding:15px}.brand{padding-bottom:6px}aside footer,.nav-label{display:none}main{margin:0;padding:20px}details{margin:0}header{flex-wrap:wrap}}
+@media print{.portal-sidebar,button,.btn{display:none}main{margin:0;padding:0}article{break-inside:avoid}}
+@media print{article{break-inside:auto}.row{break-inside:avoid}body{font-size:12px}article{padding:10px}.row{padding:8px 0}}</style><link rel="stylesheet" href="room.css"><body >
+<aside class="portal-sidebar">
+<a class="brand" href="#"><span class="brand-mark">C</span><span>C Programming<small>Dr. Erum Mehmood</small></span></a>
+<nav class="portal-nav"><div class="nav-label">LEARNING SPACE</div>
+<a class="home-link" id="labLink" href="#compiler">&lt;/&gt; &nbsp; C compiler</a><a class="home-link" id="live" href="#class">✎ &nbsp; Classroom board</a>
+<details open><summary>Lessons</summary><div id="lessons"></div></details>
+<details><summary>Homework</summary><div id="hw"></div></details>
+<a class="home-link" href="#progress">Progress</a></nav>
+<footer><div id="account"></div><button id="logout" hidden>Sign out</button></footer></aside>
+<form id="login" hidden><div class="tag">Computer Science · C Programming</div><h1>Learning portal</h1>
+<p>Sign in to your classroom</p>
+<input id="email" type="email" required placeholder="Email" autocomplete="username">
+<input id="pass" type="password" required placeholder="Password" autocomplete="current-password">
+<button class="btn">Sign in</button><p role="status" id="msg"></p></form>
+<main id="view" hidden></main>
+<main id="room" hidden>
+<header><span class="tag">C Programming / Live classroom</span><button onclick="print()">Print / PDF</button></header>
+<h1>Classroom board</h1>
+<div class="tools"><input aria-label="Session date" type="date" id="day"><select aria-label="Session history" id="historyList"><option value="">Session history</option></select><span id="status" role="status">Connecting…</span></div>
+<article><div class="tools" id="tools">
+<button class="active">Pen</button><button>Line</button><button>Box</button><button>Arrow</button><button>Text</button>
+<input type="color" id="ink" value="#205d9f" aria-label="Ink colour">
+<button id="undo">Undo mine</button><button id="redo">Redo</button></div>
+<p id="hint">Drag to draw. Choose Text and click the board to type.</p>
+<div id="surface"><canvas width="1440" height="810"></canvas><input id="text" hidden maxlength="100" placeholder="Enter to save"></div></article>
+<div id="pads"></div>
+</main>
+<link rel="stylesheet" href="course.css">
+<script src="config.js"></script><script src="board.js"></script><script src="lessons.js"></script><script src="course.js"></script><script src="tinyc-assets.js"></script><script src="compiler.js"></script><script src="cloud.js"></script></body></html>
